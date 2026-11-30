@@ -71,7 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signIn: Auth['signIn'] = async (email, password, niche) => {
     const res = await api<{ token: string; user: User }>('/auth/login', {
-      body: { email, password, portal: 'user', account_type: niche },
+      body: { email, password, portal: 'user', account_type: niche, client: 'app' },
     });
     const saved = slim(res.user);
     await SecureStore.setItemAsync(TOKEN_KEY, res.token);
